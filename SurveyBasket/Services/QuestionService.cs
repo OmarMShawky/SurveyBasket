@@ -41,7 +41,7 @@ public class QuestionService(ApplicationDbContext context) : IQuestionService
             .AnyAsync(v => v.PollId == pollId && v.UserId == userId, cancellationToken);
 
         if (UserHasVoted)
-            return Result.Failure<IEnumerable<QuestionResponse>>(VoteErrors.DuplicatedVote);
+            return Result.Failure<IEnumerable<QuestionResponse>>(VoteErrors.DuplicateVote);
 
         var pollExists = await _context.Polls
             .AnyAsync(p => p.Id == pollId &&
@@ -82,7 +82,7 @@ public class QuestionService(ApplicationDbContext context) : IQuestionService
             .AnyAsync(q => q.Content == request.Content && q.PollId == pollId, cancellationToken);
 
         if (contentExists)
-            return Result.Failure<QuestionResponse>(QuestionErrors.DuplicatedContent);
+            return Result.Failure<QuestionResponse>(QuestionErrors.DuplicateContent);
 
         var question = request.Adapt<Question>();
 
@@ -100,7 +100,7 @@ public class QuestionService(ApplicationDbContext context) : IQuestionService
             .AnyAsync(q => q.PollId == pollId && q.Id != id && q.Content == request.Content, cancellationToken);
 
         if (ContentExists)
-            return Result.Failure(QuestionErrors.DuplicatedContent);
+            return Result.Failure(QuestionErrors.DuplicateContent);
 
 
         var question = await _context.Questions

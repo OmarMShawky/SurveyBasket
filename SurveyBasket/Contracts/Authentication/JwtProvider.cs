@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Options;
+﻿using System.IdentityModel.Tokens.Jwt;
 
 namespace SurveyBasket.Contracts.Authentication;
 

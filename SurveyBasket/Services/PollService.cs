@@ -34,7 +34,7 @@ public class PollService(ApplicationDbContext context) : IPollService
         var titleExists = await _context.Polls.AnyAsync(p => p.Title == request.Title, cancellationToken);
 
         if (titleExists)
-            return Result.Failure<PollResponse>(PollErrors.DuplicatedTitle);
+            return Result.Failure<PollResponse>(PollErrors.DuplicateTitle);
 
         var poll = request.Adapt<Poll>();
 
@@ -56,7 +56,7 @@ public class PollService(ApplicationDbContext context) : IPollService
         var isTitleDuplicated = await _context.Polls.AnyAsync(p => p.Title == pollRequest.Title && p.Id != id, cancellationToken);
 
         if (isTitleDuplicated)
-            return Result.Failure(PollErrors.DuplicatedTitle);
+            return Result.Failure(PollErrors.DuplicateTitle);
 
         currentPoll.Title = pollRequest.Title;
         currentPoll.Summary = pollRequest.Summary;

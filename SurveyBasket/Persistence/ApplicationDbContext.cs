@@ -1,4 +1,7 @@
-﻿namespace SurveyBasket.Persistence;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using System.Reflection;
+
+namespace SurveyBasket.Persistence;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options,
     IHttpContextAccessor httpContextAccessor) : IdentityDbContext<ApplicationUser>(options)

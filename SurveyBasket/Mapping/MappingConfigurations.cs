@@ -6,8 +6,10 @@ public class MappingConfigurations : IRegister
     {
 
         config.NewConfig<QuestionRequest, Question>()
-            .Map(dest => dest.Answers,
-                 src => src.Answers.Select(answer => new Answer { Content = answer }));
+            .Map(dest => dest.Answers, src => src.Answers.Select(answer => new Answer { Content = answer }));
+
+        config.NewConfig<RegisterRequest, ApplicationUser>()
+            .Map(dest => dest.UserName, src => src.Email);
 
     }
 }
